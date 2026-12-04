@@ -1,28 +1,35 @@
-name: CI/CD Pipeline
+
+name: Deploy Portfolio to GitHub Pages
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
 jobs:
-
-  build:
-
+  deploy:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
 
-      - uses: actions/checkout@v4
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
 
-      - name: Build
+      - name: Prepare Website
+        run: cp main.html index.html
 
-        run: echo "Building Project"
+      - name: Upload Website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
 
-      - name: Test
-
-        run: echo "Running Tests"
-
-      - name: Deploy
-
-        run: echo "Deploying Project"
+      - name: Deploy Website
+        uses: actions/deploy-pages@v4
