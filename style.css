@@ -226,6 +226,12 @@ section {
 }
 
 .skill {
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
     padding: 18px;
     border: 1px solid var(--line);
     border-radius: 10px;
@@ -233,6 +239,14 @@ section {
     color: #ccd6e8;
     text-align: center;
     transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.skill img {
+    width: 76px;
+    height: 76px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid rgba(174, 196, 232, 0.16);
 }
 
 .skill:hover {
@@ -296,6 +310,46 @@ section {
 #contact h2 { margin: 0 0 14px; font-family: "Manrope", sans-serif; font-size: 42px; }
 #contact p { color: var(--muted); }
 #contact a { color: var(--cyan); text-decoration: none; }
+
+#email-form {
+    display: grid;
+    gap: 12px;
+    width: min(520px, 90%);
+    margin: 28px auto;
+    text-align: left;
+}
+
+#email-form label { color: var(--ink); }
+
+#email-form input,
+#email-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+}
+
+#email-form button {
+    min-height: 48px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--cyan);
+    color: #08111d;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#email-form .form-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
 
 footer {
     padding: 22px;
